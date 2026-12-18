@@ -98,7 +98,7 @@ window.onerror=function(m,src,l,c){showErr(m+' ř.'+l+':'+c,'kód');};
   <h1>Hrad příšer</h1>
   <p>Král příšer se zavřel ve svém hradě. Vyšplhej po hradbách, poraz ochránce hradu, přejdi most nad lávou, přemoz draka a postav se králi.</p>
   <div class="row"><button class="btn" id="play">Hrát</button></div>
-  <p class="help">Verze 3. Na tabletu: šipky vlevo, vpravo skok, útok a hvězda pro zvláštní útok. Na počítači: šipky, mezerník, J a K.</p>
+  <p class="help">Verze 4. Na tabletu: šipky vlevo, vpravo skok, útok a hvězda pro zvláštní útok. Na počítači: šipky, mezerník, J a K.</p>
 </div>
 
 <div class="scr" id="select">
@@ -127,7 +127,7 @@ window.onerror=function(m,src,l,c){showErr(m+' ř.'+l+':'+c,'kód');};
 <div id="rot"><h2>Otoč zařízení na šířku</h2><p>Hra se hraje s tabletem nebo telefonem položeným naležato.</p></div>
 
 <script>
-{
+(function(){
 /* ============ základ ============ */
 const cv=document.getElementById('c');
 let ctx=cv.getContext('2d');
@@ -646,7 +646,7 @@ let booted=false;const bootOnce=d=>{if(booted)return;booted=true;try{boot(d)}cat
 try{if(HOT&&HOT.ready)HOT.ready(bootOnce)}catch(_){}
 setTimeout(()=>bootOnce((HOT&&HOT.data)||{}),HOT&&HOT.ready?1200:0);
 requestAnimationFrame(loop);
-}
+})();
 </script>
 </body>
 </html>
